@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-emerald-soft: 0 4px 14px 0 rgba(16, 185, 129, 0.1);
+
+  --animate-fade-in: fadeIn 0.3s ease-out;
+  --animate-scale-in: scaleIn 0.3s ease-out;
+  --animate-drop-in: dropIn 0.2s ease-out;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans bg-slate-50 text-gray-900 transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-gray-950 text-white;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-white/10 rounded-full hover:bg-gray-400 dark:hover:bg-white/20 transition-colors;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    @apply w-1;
+    display: block;
+  }
+  .no-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 dark:bg-white/5 rounded-full;
+  }
+}
+
+@layer components {
+  /* Premium Containers */
+  .glass {
+    @apply bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-white/5 transition-all duration-300;
+  }
+  
+  .premium-card {
+    @apply bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden;
+  }
+
+  .card-surface {
+    @apply bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl transition-all duration-300;
+  }
+
+  .glass-white {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20 text-white rounded-lg transition-all hover:bg-white/20;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2.5 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-semibold text-sm transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply p-2 rounded-lg text-gray-500 hover:text-emerald-600 dark:text-gray-400 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-all active:scale-95;
+  }
+
+  /* Inputs */
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all placeholder:text-gray-400;
+  }
+
+  /* Navigation Links */
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 font-bold transition-all;
+  }
+  .nav-link.active {
+    @apply text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border-r-2 border-emerald-600 dark:border-emerald-400 rounded-r-none;
+  }
+
+  /* Modal Helpers */
+  .modal-overlay {
+    @apply fixed inset-0 bg-gray-900/50 dark:bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in;
+  }
+  
+  .modal-content {
+    @apply bg-white dark:bg-gray-900 rounded-2xl shadow-xl p-6 w-full max-w-lg border border-gray-100 dark:border-gray-800 animate-scale-in overflow-hidden relative;
+  }
+}
+
+/* Persistent Hidden Scrollbar */
+ .no-scrollbar {
+   -ms-overflow-style: auto;
+   scrollbar-width: thin;
+   scrollbar-color: rgba(156, 163, 175, 0.3) transparent;
+ }
+ .no-scrollbar::-webkit-scrollbar {
+   @apply w-1;
+   display: block;
+ }
+ .no-scrollbar::-webkit-scrollbar-thumb {
+   @apply bg-gray-200 dark:bg-white/5 rounded-full hover:bg-emerald-500/50 transition-all;
+ }
+
+  /* Chat Specific Styles */
+  .chat-texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    pointer-events: none;
+    background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+    background-repeat: repeat;
+    z-index: 0;
+  }
+
+  .dark .chat-texture {
+    opacity: 0.03;
+    filter: invert(1);
+  }
+
+  .chat-bubble-sender {
+    @apply bg-emerald-600 text-white shadow-md relative;
+    border-radius: 18px 18px 2px 18px;
+  }
+
+  .chat-bubble-receiver {
+    @apply bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 shadow-sm border border-gray-100 dark:border-gray-700 relative;
+    border-radius: 18px 18px 18px 2px;
+  }
+
+  .chat-bubble-tail-sender {
+    position: absolute;
+    bottom: 0;
+    right: -8px;
+    width: 12px;
+    height: 12px;
+    background: inherit;
+    clip-path: polygon(0 0, 0% 100%, 100% 100%);
+  }
+
+  .chat-bubble-tail-receiver {
+    position: absolute;
+    bottom: 0;
+    left: -8px;
+    width: 12px;
+    height: 12px;
+    background: inherit;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }

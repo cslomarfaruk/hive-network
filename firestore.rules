@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- User Profile Data ---
+    match /userProfileData/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId) && 
+        incoming().keys().hasAll(['id', 'email', 'name', 'photo']) &&
+        incoming().id == userId &&
+        incoming().email == request.auth.token.email;
+      allow update: if isOwner(userId) && 
+        incoming().id == userId &&
+        incoming().email == existing().email; // Email is immutable
+      
+      // Notifications subcollection
+      match /notifications/{notifId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // --- Posts ---
+    match /postContainer/{postId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && 
+        incoming().uid == request.auth.uid;
+      allow update: if isSignedIn() && (
+        // Owner can update everything
+        incoming().uid == request.auth.uid ||
+        // Others can only update likes/comments (simplified for now)
+        (incoming().diff(existing()).affectedKeys().hasAny(['like_count', 'liked_by', 'commentCount']))
+      );
+      allow delete: if isSignedIn() && existing().uid == request.auth.uid;
+
+      // Comments subcollection
+      match /Comments/{commentId} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn() && incoming().user_id == request.auth.uid;
+        allow update, delete: if isSignedIn() && existing().user_id == request.auth.uid;
+      }
+    }
+
+    // --- Chats ---
+    match /chatList/{chatId} {
+      function isParticipant() {
+        return isSignedIn() && (request.auth.uid in existing().participants);
+      }
+      
+      allow read: if isParticipant();
+      allow create: if isSignedIn() && (request.auth.uid in incoming().participants);
+      allow update: if isParticipant();
+    }
+  }
+}

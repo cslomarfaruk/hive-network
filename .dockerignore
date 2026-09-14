@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.github
+.vscode
+*.log
+.env.local
+Dockerfile
+docker-compose.yml
+.firebase
+.firebaserc
+firebase.json
+firestore.rules
+socialmedia-dc07a-firebase-adminsdk-mz7b3-cb45192632.json

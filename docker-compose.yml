@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  hive-frontend:
+    build: .
+    container_name: hive-app
+    restart: always
+    expose:
+      - "80"
+    labels:
+      - "traefik.enable=true"
+      # --- HTTPS Routing (Hive Social Media) ---
+      - "traefik.http.routers.hive-social.rule=Host(`hive.devcsl.tech`)"
+      - "traefik.http.routers.hive-social.entrypoints=websecure"
+      - "traefik.http.routers.hive-social.tls.certresolver=myresolver"
+      - "traefik.http.services.hive-social-service.loadbalancer.server.port=80"
+      - "traefik.docker.network=app_admission_net"
+    networks:
+      - app_admission_net
+
+networks:
+  app_admission_net:
+    external: true

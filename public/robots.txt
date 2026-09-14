@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /settings
+Disallow: /login
+Disallow: /signup
+
+Sitemap: https://hive.devcsl.tech/sitemap.xml
