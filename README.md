@@ -7,8 +7,8 @@
 
 <br/>
 
-🌐 **[Launch Live App (hive.devcsl.tech)](https://hive.devcsl.tech)** &nbsp;&bull;&nbsp;
-⚡ **[One-Click Guest Login](https://hive.devcsl.tech)** &nbsp;&bull;&nbsp;
+🌐 **Live demo currently offline** &nbsp;&bull;&nbsp;
+⚡ **Guest access unavailable while demo is offline** &nbsp;&bull;&nbsp;
 📖 **[Engineering Case Study](https://devcsl.tech/projects/hive-social-media)** &nbsp;&bull;&nbsp;
 💼 **[Author Portfolio](https://devcsl.tech)**
 
@@ -20,11 +20,11 @@
 
 ---
 
-## 🎮 Try the Live Platform (One-Click Guest Access)
+## 🎮 Live Demo Currently Offline
 
-To make it effortless for technical recruiters, engineers, and visitors to evaluate the live platform without signing up:
+To make it effortless for technical recruiters, engineers, and visitors to evaluate the platform when the demo returns:
 
-1. Open the live deployment: **[https://hive.devcsl.tech](https://hive.devcsl.tech)**
+1. The live deployment is currently offline.
 2. Click the **"Try as Guest"** button on the login screen.
 3. You will immediately be authenticated into an active sandbox profile to test:
    - Real-time feed posting, commenting, and reactions.
